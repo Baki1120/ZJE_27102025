@@ -1,0 +1,10 @@
+@EndUserText.label: 'Service Definition for Journal Entry'
+@ObjectModel: {leadingEntity: {name: 'ZC_UPL_JE'}}
+define service ZUI_UPL_JE_O4 {
+  expose ZC_UPL_JE   as File;
+  expose ZC_JE_H     as JournalEntryHeader;
+  expose ZC_JE_FILES as JournalEntryAttachment;
+  expose ZC_JE_I     as JournalEntryItem;
+  expose ZC_JE_L     as JournalEntryLog;
+  expose ZI_GRANT_VH as GrantValueHelp;
+}

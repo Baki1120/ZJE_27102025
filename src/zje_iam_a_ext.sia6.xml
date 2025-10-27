@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SIA6" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SIA6>
+    <MAIN_OBJECT>
+     <NAME>ZJE_IAM_A_EXT</NAME>
+     <TYPE>SIA6</TYPE>
+     <DESCRIPTION>IAM app for Approval</DESCRIPTION>
+     <RESPONSIBLE>CB9980000030</RESPONSIBLE>
+     <MASTER_LANGUAGE>EN</MASTER_LANGUAGE>
+     <MASTER_SYSTEM>CPG</MASTER_SYSTEM>
+     <PACKAGE_REF>
+      <PACKAGE_NAME>ZJE</PACKAGE_NAME>
+     </PACKAGE_REF>
+     <ABAP_LANGU_VERSION>5</ABAP_LANGU_VERSION>
+    </MAIN_OBJECT>
+    <APP_ID>ZJE_IAM_A_EXT</APP_ID>
+    <APP_TYPE>EXT</APP_TYPE>
+    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
+    <UI_APP_ID>ZJOURNALENTRY_UI5R</UI_APP_ID>
+    <SERVICE>
+     <item>
+      <REL_NAME>ZUI_UPL_JE_O4</REL_NAME>
+      <REL_TYPE>G4BA</REL_TYPE>
+      <APP_ID>ZJE_IAM_A_EXT</APP_ID>
+      <SRVC_NAME>53EEB3FFB4BF7E79604ACB1B4440DF</SRVC_NAME>
+      <SRVC_TYPE>HT</SRVC_TYPE>
+      <UIAD_SRC>ZJOURNALENTRY_UI5R</UIAD_SRC>
+      <TEXT>Journal Entry</TEXT>
+      <TYPE_TEXT>OData V4</TYPE_TEXT>
+     </item>
+    </SERVICE>
+    <AUTH>
+     <item>
+      <AUTH_OBJECT>Z_JE_A</AUTH_OBJECT>
+      <STATUS>U</STATUS>
+      <TEXT>Authorization Object for Approval</TEXT>
+      <AUTH_ITEM>
+       <item>
+        <UUID>DQxtZTZCH9CD2ii6nvF98g==</UUID>
+        <AUTH_OBJECT>Z_JE_A</AUTH_OBJECT>
+        <AUTH_OBJECT_INSTANCE>0001</AUTH_OBJECT_INSTANCE>
+        <TEXT>Authorization Object for Approval</TEXT>
+        <STATUS>U</STATUS>
+        <VALUES>
+         <item>
+          <FIELD>ACTVT</FIELD>
+          <VALUE>Display</VALUE>
+          <VALUES>
+           <item>
+            <UUID>DQxtZTZCH9CD2ii6nvGd8g==</UUID>
+            <LOW_VALUE>03</LOW_VALUE>
+           </item>
+          </VALUES>
+          <TEXT>Activity</TEXT>
+          <STATUS>U</STATUS>
+          <IS_ACTVT>X</IS_ACTVT>
+         </item>
+         <item>
+          <FIELD>ZAPPROVE</FIELD>
+          <VALUE>APPROVE</VALUE>
+          <VALUES>
+           <item>
+            <UUID>DQxtZTZCH9CD2ii6nvG98g==</UUID>
+            <LOW_VALUE>APPROVE</LOW_VALUE>
+           </item>
+          </VALUES>
+          <TEXT>Approve</TEXT>
+          <STATUS>U</STATUS>
+         </item>
+        </VALUES>
+       </item>
+      </AUTH_ITEM>
+     </item>
+    </AUTH>
+    <PUBLISH_STATUS>p</PUBLISH_STATUS>
+   </SIA6>
+  </asx:values>
+ </asx:abap>
+</abapGit>

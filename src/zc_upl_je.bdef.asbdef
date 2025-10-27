@@ -1,0 +1,69 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_UPL_JE alias File
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _JournalEntryHeader { create; with draft; }
+  use association _JournalEntryAttachment { create; with draft; }
+}
+
+define behavior for ZC_JE_H alias JournalEntryHeader
+use etag
+{
+  use update;
+  use delete;
+
+  use action postData;
+  use action rejectRequirement;
+  use action Submit;
+
+  use association _File { with draft; }
+  use association _JournalEntryItem { create; with draft; }
+  use association _JournalEntryLog { create; with draft; }
+
+}
+
+define behavior for ZC_JE_I alias JournalEntryItem
+use etag
+{
+  use update;
+  use delete;
+
+  use action addItems;
+//  use action Copy;
+  use association _File { with draft; }
+  use association _JournalEntryHeader { with draft; }
+}
+
+define behavior for ZC_JE_L alias JournalEntryLog
+use etag
+{
+  //use update;
+  //use delete;
+
+  use association _File { with draft; }
+  use association _JournalEntryHeader { with draft; }
+}
+
+define behavior for ZC_JE_FILES alias JournalEntryAttachment
+use etag
+{
+  use update;
+  use delete;
+
+  use association _File { with draft; }
+
+}

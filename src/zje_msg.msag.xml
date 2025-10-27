@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZJE_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Journal Entry Message</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Can not post multiple Journal Entries at the same time.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Please provide Budeget Category</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Please provide the reason for the rejection</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Please provide Grant ID</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>The posting date is not blank.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>The document date is not blank.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Sub budget category &amp;1 is not mapped. Please check settings.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZJE_MSG</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Sub project &amp;1 is not mapped. Please check settings.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

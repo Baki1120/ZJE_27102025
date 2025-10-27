@@ -1,0 +1,35 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName: 'Attachments',
+                  typeNamePlural: 'Journal Entries Attachment',
+                  typeImageUrl: 'sap-icon://add-document',
+                  title: { type: #STANDARD, value: 'Attachment', label: 'Attachments', iconUrl: 'sap-icon://upload' } }
+
+annotate entity ZC_JE_FILES with
+{
+  @UI.hidden: true
+
+  @UI.facet: [ { id: 'Attachment',
+                   purpose: #STANDARD,
+                   type: #IDENTIFICATION_REFERENCE,
+                   label: 'Attachments',
+                   position: 10 } ]
+
+  UuidFiles;
+
+  @UI.identification: [ { position: 20, label: 'File Name' } ]
+  @UI.lineItem: [ { position: 20, importance: #MEDIUM, label: 'File Name' } ]
+
+  Attachment;
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, importance: #MEDIUM } ]
+
+  Mimetype;
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40, importance: #MEDIUM } ]
+  Filename;
+
+}

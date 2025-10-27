@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI.createHidden: true
+@UI: { headerInfo: { typeName: 'Journal Entry Log',
+                     typeNamePlural: 'Journal Entry Log',
+                     typeImageUrl: 'sap-icon://work-history',
+                     title: { type: #STANDARD, value: 'UuidLog', label: 'Journal Entry Log' },
+                     description: { type: #STANDARD, label: 'Journal Entry Log', value: 'UuidLog' } } }
+annotate entity ZC_JE_L with
+{
+
+  @UI.facet: [ {
+      label: 'Detailed Log Information',
+      id: 'DetailedLog',
+      purpose: #STANDARD,
+      position: 10 ,
+      type: #IDENTIFICATION_REFERENCE
+    }  ]
+
+  @UI.hidden: true
+  UuidLog;
+  @UI: { lineItem:       [ { position: 10, label: 'Journal Entry' } ],
+     identification: [ { position: 10, label: 'Journal Entry' } ] }
+  @UI.hidden: true
+  Belnr;
+  @UI: { lineItem:       [ { position: 20, label: 'Status', value: 'Status', criticality: 'Criticality' } ],
+     identification: [ { position: 20, label: 'Status' } ] }
+  @UI.textArrangement: #TEXT_FIRST
+  Status;
+  @UI.hidden: true
+  Criticality;
+  @UI: { lineItem:       [ { position: 30, label: 'Message Id' } ],
+     identification: [ { position: 30, label: 'Message Id' } ] }
+  MessageId;
+  @UI: { lineItem:       [ { position: 40, label: 'Message description' } ],
+     identification: [ { position: 40, label: 'Message description' } ] }
+  @UI.multiLineText: true
+  MessageDes;
+  @UI: { lineItem:       [ { position: 50, label: 'Create by' } ],
+    identification: [ { position: 50, label: 'Create by' } ] }
+  CreatedBy;
+  @UI: { lineItem:       [ { position: 60, label: 'Create At' } ],
+    identification: [ { position: 60, label: 'Create At' } ] }
+  CreatedAt;
+  @UI: { lineItem:       [ { position: 70, label: 'Change by' } ],
+  identification: [ { position: 70, label: 'Change by' } ] }
+  LocalLastChangedBy;
+  @UI: { lineItem:       [ { position: 80, label: 'Change At' } ],
+  identification: [ { position: 80, label: 'Change At' } ] }
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+
+}

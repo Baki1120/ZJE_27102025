@@ -1,0 +1,288 @@
+managed implementation in class zcl_r_upl_je unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_UPL_JE alias File
+persistent table ztb_upl_je
+draft table ztb_upl_jed
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+early numbering
+{
+  field ( readonly )
+  UuidUpl,
+  EndUser,
+  Cnt,
+  Lines,
+  Status,
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _JournalEntryHeader { create ( features : instance, authorization : update ); with draft; }
+  association _JournalEntryAttachment { create ( features : instance, authorization : update ); with draft; }
+
+  determination getExcelData on save { field Filename; }
+  determination setStatusToOpen on modify { create; }
+  determination writeLog on save { create; field Status; }
+
+  action ( features : instance, authorization : update ) getData result [1] $self;
+  action ( features : instance, authorization : update ) postData result [1] $self;
+  internal action updBatchStatus;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+
+  mapping for ztb_upl_je corresponding
+    {
+      UuidUpl            = uuid;
+      EndUser            = end_user;
+      Cnt                = cnt;
+      Lines              = lines;
+      Status             = status;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for ZR_JE_H alias JournalEntryHeader
+implementation in class ZCL_R_JE_H unique
+persistent table ztb_je_h
+draft table ztb_je_hd
+lock dependent by _File
+with additional save
+authorization dependent by _File
+{
+
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _File { with draft; }
+  association _JournalEntryItem { create ( features : instance ); with draft; }
+  association _JournalEntryLog { create ( features : instance ); with draft; }
+
+  action ( features : instance, authorization : global, authorization : instance ) postData result [1] $self;
+  action ( features : instance, authorization : global, authorization : instance ) Submit result [1] $self;
+  action ( features : instance, authorization : update ) transferApprove result [1] $self;
+  action ( features : instance, authorization : update ) rejectRequirement parameter ZA_REJECT_REASON result [1] $self;
+  internal action reCalcTotalDebit;
+  internal action reCalcTotalCredit;
+
+  determination postJE on save { create; update; field LastChangedAt; }
+  determination postJEManual on save { create; update; field Manual; }
+  determination setItems on modify { create; update; }
+  determination setDefaultValues on modify { create; }
+  determination batchStatus on modify { field Status; }
+
+  field ( readonly )
+  Url,
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( numbering : managed, readonly ) uuidh;
+  field ( readonly ) Id, EndUser, UuidUpl, TotalCredit, TotalDebit,
+  Cnt, JENumber, Fiscalyear,
+  Status, Bukrs, Blart, Bktxt,
+  Waers, Reason;
+  field ( mandatory ) Budat, Bldat;
+
+  side effects
+  { action rejectRequirement affects entity _File; //It means when executing this action,
+    action postData affects entity _File; } //any change made to entity _File will be applied immediately.
+
+  validation validateData on save { create; update; field Budat, Bldat; }
+
+  mapping for ztb_je_h corresponding
+    {
+      uuidh              = uuid_h;
+      KursfExt           = kursf_ext;
+      PargbHdr           = pargb_hdr;
+      JENumber           = belnr;
+      Fiscalyear         = gjahr;
+      Status             = status;
+      Reason             = reason;
+      UuidUpl            = uuid_upl;
+      Manual             = manual;
+      TotalCredit        = total_credit;
+      TotalDebit         = total_debit;
+      EndUser            = end_user;
+      Url                = url;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedAt = local_last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for ZR_JE_I alias JournalEntryItem
+implementation in class ZCL_R_JE_I unique
+persistent table ztb_je_i
+draft table ztb_je_id
+lock dependent by _File
+authorization dependent by _File
+{
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _File { with draft; }
+  association _JournalEntryHeader { with draft; }
+
+
+  determination setItemNumber on save { create; }
+  determination getGLAccount on modify { field BudgetCategoryID, GrantID; }
+  determination calculateTotalDebit on modify { create; field Wrsol; }
+  determination calculateTotalCredit on modify { create; field Wrhab; }
+  determination setDefaultValues on modify { create; }
+
+  factory action ( features : instance ) addItems [1];
+  //  static action ( features : global ) Copy result [1] $self;
+  static action ( features : global ) Copy result [1..*] $self;
+
+  field ( readonly )
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+
+  field ( readonly ) UUIDH, Cnt, EndUser, UuidUpl, SponsoredClass;
+  field ( numbering : managed, readonly ) UUIDI;
+  field ( mandatory ) GrantID, BudgetCategoryID, Wrsol, Wrhab;
+
+  side effects
+  {
+    field BudgetCategoryID affects field Hkont, field SponsoredClass;
+    field GrantID affects field Hkont, field SponsoredClass;
+    field Wrsol affects field _JournalEntryHeader.TotalDebit;
+    field Wrhab affects field _JournalEntryHeader.TotalCredit; }
+
+  validation validateData on save { create; field BudgetCategoryID, GrantID, Hkont; }
+  validation validateSubBudgetCategoryID on save { create; update; field SubBudgetCategoryID; }
+  validation validateSubProjectCode on save { create; update; field SubProjectCode; }
+
+  mapping for ztb_je_i corresponding
+    {
+      uuidi               = uuid_i;
+      uuidh               = uuid_h;
+      Cnt                 = cnt;
+      UuidUpl             = uuid_upl;
+      PsPosid             = ps_posid;
+      ProfArtnr           = prof_artnr;
+      ProfKndnr           = prof_kndnr;
+      ProfKunre           = prof_kunre;
+      GrantID             = grantid;
+      BudgetCategoryID    = budgetcategoryid;
+      SubBudgetCategoryID = subbudgetcategoryid;
+      SubProjectCode      = subprojectcode;
+      DocumentDate        = documentdate;
+      PostingDate         = postingdate;
+      SponsoredClass      = sponsoredclass;
+      Wrsol               = wrsol;
+      Wrhab               = wrhab;
+      EndUser             = end_user;
+      CreatedAt           = created_at;
+      CreatedBy           = created_by;
+      LocalLastChangedAt  = local_last_changed_at;
+      LocalLastChangedBy  = local_last_changed_by;
+      LastChangedAt       = last_changed_at;
+    }
+
+}
+
+define behavior for ZR_JE_L alias JournalEntryLog
+persistent table ztb_je_log
+draft table ztb_je_logd
+lock dependent by _File
+authorization dependent by _File
+{
+  update;
+  delete;
+
+  association _File { with draft; }
+  association _JournalEntryHeader { with draft; }
+
+  field ( readonly )
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+  field ( readonly ) UuidLog, UUIDH, Cnt, EndUser, UuidUpl;
+
+  mapping for ztb_je_log corresponding
+    {
+      UuidLog            = uuid_log;
+      MessageId          = message_id;
+      MessageDes         = message_des;
+      Status             = status;
+      UuidH              = uuid_h;
+      UuidUpl            = uuid_upl;
+      EndUser            = end_user;
+      CreatedAt          = created_at;
+      CreatedBy          = created_by;
+      LocalLastChangedAt = local_last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LastChangedAt      = last_changed_at;
+    }
+
+}
+
+define behavior for ZR_JE_FILES alias JournalEntryAttachment
+persistent table ztb_je_files
+draft table ztb_je_filesd
+lock dependent by _File
+authorization dependent by _File
+{
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _File { with draft; }
+  field ( numbering : managed, readonly ) UuidFiles;
+
+  field ( readonly )
+  CreatedAt,
+  CreatedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  LocalLastChangedBy;
+  field ( readonly ) Cnt, EndUser, UuidUpl;
+
+  mapping for ztb_je_files corresponding
+    {
+      UuidFiles          = uuid_files;
+      Attachment         = attachment;
+      Mimetype           = mimetype;
+      Filename           = filename;
+      UuidUpl            = uuid_upl;
+      Cnt                = cnt;
+      EndUser            = end_user;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LocalLastChangedAt = local_last_changed_at;
+      LocalLastChangedBy = local_last_changed_by;
+      LastChangedAt      = last_changed_at;
+    }
+}

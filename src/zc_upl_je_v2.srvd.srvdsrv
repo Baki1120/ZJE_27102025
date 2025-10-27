@@ -1,0 +1,7 @@
+@EndUserText.label: 'RCUH Journal Entry App'
+define service ZC_UPL_JE_V2 {
+  expose ZC_UPL_JE as JournalEntryFile;
+  expose ZC_JE_H   as JournalEntryHeader;
+  expose ZC_JE_I   as JournalEntryItem;
+  expose ZC_JE_L   as JournalEntryLog;
+}

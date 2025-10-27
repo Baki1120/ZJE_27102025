@@ -1,0 +1,9 @@
+CLASS zcl_r_upl_je DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_upl_je.
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_R_UPL_JE IMPLEMENTATION.
+ENDCLASS.

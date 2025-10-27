@@ -1,0 +1,94 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo: { typeName: 'Journal Entries',
+                  typeNamePlural: 'Journal Entries',
+                  typeImageUrl: 'sap-icon://excel-attachment',
+                  title: { type: #STANDARD, value: 'EndUser', label: 'Journal Entries' },
+                  description: { type: #STANDARD, label: 'Journal Entries' } }
+
+// Link icon: https://sapui5.hana.ondemand.com/test-resources/sap/m/demokit/iconExplorer/webapp/index.html#/overview
+annotate entity ZC_UPL_JE with
+
+{
+  @UI.facet: [ { id: 'File',
+                 purpose: #STANDARD,
+                 type: #IDENTIFICATION_REFERENCE,
+                 label: 'File',
+                 position: 10 },
+               { id: 'dataHeader',
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 label: 'Journal Entry',
+                 position: 20,
+                 targetElement: '_JournalEntryHeader' },
+               { id: 'dataAttachment',
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 label: 'Attachments',
+                 position: 30,
+                 targetElement: '_JournalEntryAttachment' }
+                  ]
+  @UI.hidden: true
+  UuidUpl;
+
+  @EndUserText.label: 'User Name'
+  @UI.identification: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10, importance: #MEDIUM } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @UI.textArrangement: #TEXT_FIRST
+  EndUser;
+
+  @EndUserText.label: '#'
+  @UI.identification: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 20, importance: #MEDIUM } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Cnt;
+
+  @UI.lineItem: [ {
+    position: 30 ,
+    importance: #MEDIUM,
+    label: 'Status'
+  }
+  //  { type: #FOR_ACTION, dataAction: 'getData', label: 'Get Data', invocationGrouping: #CHANGE_SET }
+   ]
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'Batch Status',
+    value: 'Status',
+    criticality: 'Criticality'
+  } ]
+  @UI.textArrangement: #TEXT_FIRST
+  @EndUserText.label: 'Batch Status'
+  Status;
+
+  @UI.identification: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 40, importance: #MEDIUM } ]
+  Attachment;
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 50 } ]
+  @UI.lineItem: [ { position: 50, importance: #MEDIUM } ]
+  Mimetype;
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 60 } ]
+  @UI.lineItem: [ { position: 60, importance: #MEDIUM } ]
+  Filename;
+
+  @EndUserText.label: 'Last change At'
+  @UI.identification: [ { position: 70 } ]
+  @UI.lineItem: [ { position: 70, importance: #MEDIUM } ]
+  LocalLastChangedAt;
+
+
+  @UI.hidden: true
+  @UI.identification: [ { position: 80 } ]
+  @UI.lineItem: [ { position: 80, importance: #MEDIUM } ]
+  Criticality;
+
+  @EndUserText.label: 'Total lines'
+  @UI.hidden: false
+  @UI.identification: [ { position: 90 } ]
+  @UI.lineItem: [ { position: 90, importance: #MEDIUM } ]
+  Lines;
+}

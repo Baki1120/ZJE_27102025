@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "RCUH Journal Entry App",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "RCUH Journal Entry App"
+  },
+  "ui5AppDetails": {
+    "appId": "journalentry"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_4025A78148E0A56FB9B78809897CE56ADA1441BD_TM",
+    "semanticObject": "zjournalentry",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_4025A78148E0A56FB9B78809897CE56ADA1441BD_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "RCUH Journal Entry App",
+        "subtitle": "RCUH Journal Entry App"
+      }
+    }
+  ]
+}

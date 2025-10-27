@@ -1,0 +1,137 @@
+@Metadata.layer: #CORE
+@UI: { headerInfo: { typeName: 'Journal Entries',
+                     typeNamePlural: 'Journal Entries',
+                     typeImageUrl: 'sap-icon://add-document',
+                     title: { type: #STANDARD, value: 'Id', label: 'Journal Entry Header', iconUrl: 'sap-icon://upload' } } }
+annotate entity ZC_JE_H with
+{
+
+  @UI.facet: [ { id:            'Header',
+                 purpose:       #STANDARD,
+                 type:          #IDENTIFICATION_REFERENCE,
+                 label:         'Journal Entry Header',
+                 position:      10 },
+               { id:            'Item',
+                 purpose:       #STANDARD,
+                 type:          #LINEITEM_REFERENCE,
+                 label:         'Journal Entry Item',
+                 position:      20,
+                 targetElement: '_JournalEntryItem'},
+               { id:            'Log',
+                 purpose:       #STANDARD,
+                 type:          #LINEITEM_REFERENCE,
+                 label:         'Journal Entry Log',
+                 position:      30,
+                 targetElement: '_JournalEntryLog'}
+                  ]
+
+  @UI.hidden: true
+  UUIDH;
+  @UI: { lineItem:       [ { position: 40, label: 'ID' } ],
+     identification: [ { position: 40, label: 'ID' } ] }
+  Id;
+
+  /////////////////////////////////////////////////////////////////
+  @UI: { lineItem:       [ { position: 10, label: 'Document Date' } ],
+   identification: [ { position: 10, label: 'Document Date' } ] }
+  Bldat;
+  @UI: { lineItem:       [ { position: 20, label: 'Posting Date' } ],
+   identification: [ { position: 20, label: 'Posting Date' } ] }
+  Budat;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Status', value: 'Status', criticality: 'Criticality' },
+                           { type: #FOR_ACTION, dataAction: 'Submit', label: 'Submit', invocationGrouping: #CHANGE_SET },
+                         //  { type: #FOR_ACTION, dataAction: 'transferApprove', label: 'Approve' },
+                           { type: #FOR_ACTION, dataAction: 'rejectRequirement', label: 'Reject', invocationGrouping: #CHANGE_SET },
+                           { type: #FOR_ACTION, dataAction: 'postData', label: 'Approve', invocationGrouping: #CHANGE_SET } ],
+     identification: [ { position: 30, label: 'Status' },
+       { type: #FOR_ACTION, dataAction: 'Submit', label: 'Submit' },
+     //  { type: #FOR_ACTION, dataAction: 'transferApprove', label: 'Approve' },
+       { type: #FOR_ACTION, dataAction: 'rejectRequirement', label: 'Reject' },
+       { type: #FOR_ACTION, dataAction: 'postData', label: 'Approve' }
+      ] }
+
+  @UI.textArrangement: #TEXT_FIRST
+  Status;
+
+  @UI: { lineItem: [ { position: 50, label: 'Journal Entry', type: #WITH_URL, url: 'Url' } ],
+     identification: [ { position: 50, label: 'Journal Entry', type: #WITH_URL, url: 'Url' } ] }
+  JENumber;
+
+  @UI: { lineItem:       [ { position: 60, label: 'Document Year' } ],
+     identification: [ { position: 60, label: 'Document Year' } ] }
+  Fiscalyear;
+
+  @UI: { lineItem:       [ { position: 80, importance: #MEDIUM, label: 'Total Credit' } ] ,
+         identification: [ { position: 80, label: 'Total Credit' } ] }
+  TotalCredit;
+
+
+  @UI: { lineItem:       [ { position: 70, importance: #MEDIUM, label: 'Total Debit' } ] ,
+         identification: [ { position: 70, label: 'Total Debit' } ] }
+  TotalDebit;
+
+  @UI.hidden: true
+  Url;
+  //  @UI: { lineItem:       [ { position: 40, label: 'Description' } ],
+  //     identification: [ { position: 40, label: 'Description' } ] }
+  //  Log;
+  @UI.hidden: true
+  Criticality;
+  //  @UI: { lineItem:       [ { position: 50, label: 'Company Code' } ],
+  //     identification: [ { position: 50, label: 'Company Code' } ] }
+  @UI.hidden: true
+  Bukrs;
+  //  @UI: { lineItem:       [ { position: 60, label: 'Journal Entry Type' } ],
+  //   identification: [ { position: 60, label: 'Journal Entry Type' } ] }
+  @UI.hidden: true
+  Blart;
+
+  //  @UI: { lineItem:       [ { position: 90, label: 'Fiscal Period' } ],
+  //   identification: [ { position: 90, label: 'Fiscal Period' } ] }
+  @UI.hidden: true
+  Monat;
+  //  @UI: { lineItem:       [ { position: 100, label: 'Header Text' } ],
+  //   identification: [ { position: 100, label: 'Header Text' } ] }
+  @UI.hidden: true
+  Bktxt;
+  //  @UI: { lineItem:       [ { position: 110, label: 'Currency' } ],
+  //   identification: [ { position: 110, label: 'Currency' } ] }
+  @UI.hidden: true
+  Waers;
+  //  @UI: { lineItem:       [ { position: 120, label: 'Ledger Group' } ],
+  //   identification: [ { position: 120, label: 'Ledger Group' } ] }
+  @UI.hidden: true
+  Ldgrp;
+  //  @UI: { lineItem:       [ { position: 130, label: 'Exchange Rate' } ],
+  //   identification: [ { position: 130, label: 'Exchange Rate' } ] }
+  @UI.hidden: true
+  KursfExt;
+  //  @UI: { lineItem:       [ { position: 140, label: 'Currency Translation Date' } ],
+  //   identification: [ { position: 140, label: 'Currency Translation Date' } ] }
+  @UI.hidden: true
+  Wwert;
+  //  @UI: { lineItem:       [ { position: 150, label: 'Reference Document Number' } ],
+  //   identification: [ { position: 150, label: 'Reference Document Number' } ] }
+  @UI.hidden: true
+  Xblnr;
+  //  @UI: { lineItem:       [ { position: 160, label: 'Partner Business Area' } ],
+  //   identification: [ { position: 160, label: 'Partner Business Area' } ] }
+  @UI.hidden: true
+  PargbHdr;
+  //  @UI: { lineItem:       [ { position: 170, label: 'Tax Fulfillment Date' } ],
+  //   identification: [ { position: 170, label: 'Tax Fulfillment Date' } ] }
+  @UI.hidden: true
+  Fulfilldate;
+  //  @UI: { lineItem:       [ { position: 180, label: 'Calculate Tax Automatically' } ],
+  //   identification: [ { position: 180, label: 'Calculate Tax Automatically' } ] }
+  @UI.hidden: true
+  Xmwst;
+
+  //  @UI: { lineItem:       [ { position: 200, label: 'Reason' } ],
+  //     identification: [ { position: 200, label: 'Reason' } ] }
+  //  @EndUserText.label: 'Reason'
+  @UI.hidden: true
+  Reason;
+
+}

@@ -1,0 +1,6 @@
+abstract;
+
+define behavior for ZA_REJECT_REASON alias Reason
+{
+  field ( mandatory ) reason;
+}

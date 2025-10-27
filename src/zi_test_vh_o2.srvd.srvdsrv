@@ -1,0 +1,4 @@
+@EndUserText.label: 'Test'
+define service ZI_TEST_VH_O2 {
+  expose ZI_TEST_VH as GLAccountVH;
+}

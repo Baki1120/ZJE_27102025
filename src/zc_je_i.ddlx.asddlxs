@@ -1,0 +1,175 @@
+@Metadata.layer: #CORE
+
+@UI.createHidden: true
+
+@UI.headerInfo: { typeName: 'Journal Entry Item',
+                  typeNamePlural: 'Journal Entry Item',
+                  typeImageUrl: 'sap-icon://activity-items',
+                  title: { type: #STANDARD, value: 'Id', label: 'Journal Entry Item' } }
+
+annotate entity ZC_JE_I with
+
+{
+  @UI.facet: [ { id: 'lineItem', type: #IDENTIFICATION_REFERENCE, label: 'Journal Entry Item', position: 10 } ]
+  @UI.hidden: true
+
+  UUIDI;
+
+  @UI.hidden: true
+  Id;
+
+  /////////////////////////////////////////////////////////////////////////////////////////////////////
+  @UI: { lineItem:       [ { position: 10, label: 'Grant ID' },
+  { type: #FOR_ACTION, dataAction: 'addItems', label: 'Add', inline: false }
+  // ,{ type: #FOR_ACTION, dataAction: 'Copy', label: 'Test2', inline: false, isCopyAction: false }
+   ],
+   identification: [ { position: 10, label: 'Grant ID' },
+   { type: #FOR_ACTION, dataAction: 'addItems', label: 'Add', inline: false }
+   //,{ type: #FOR_ACTION, dataAction: 'Copy', label: 'Test2', inline: false, isCopyAction: false }
+    ] }
+  //@Consumption.valueHelpDefinition: [{ entity : {name: 'I_GrantStdVH', element: 'GrantID' }, useForValidation: true }]
+  @Consumption.valueHelpDefinition: [{ entity : {name: 'ZI_GRANT_VH', element: 'GrantID' }, useForValidation: true }]
+  GrantID;
+
+  @UI.identification: [ { position: 20, label: 'Sub-Project' } ]
+  @UI.lineItem: [ { position: 20, label: 'Sub-Project' } ]
+  SubProjectCode;
+
+  //  @Consumption.valueHelpDefinition: [{ entity : {name: 'ZI_TEST_VH', element: 'BUDGET_CATEGORY' }, useForValidation: true }]
+  @Consumption.valueHelpDefinition: [{ entity : {name: 'ZI_GLSTDVH', element: 'budgetcategory' }, useForValidation: true }]
+  @UI.identification: [ { position: 30, label: 'Budget Category' } ]
+  @UI.lineItem: [ { position: 30, label: 'Budget Category' } ]
+  BudgetCategoryID;
+
+  @UI.identification: [ { position: 40, label: 'Sub-Budget Category' } ]
+  @UI.lineItem: [ { position: 40, label: 'Sub-Budget Category' } ]
+  SubBudgetCategoryID;
+
+  @UI.identification: [ { position: 70, label: 'Debit Amount' } ]
+  @UI.lineItem: [ { position: 70, label: 'Debit Amount' } ]
+  Wrsol;
+
+  @UI.identification: [ { position: 80, label: 'Credit Amount' } ]
+  @UI.lineItem: [ { position: 80, label: 'Credit Amount' } ]
+  Wrhab;
+
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'ZI_GLACC_VH', element: 'SPONSORED_CLASS' },
+                                        useForValidation: true } ]
+  @UI.identification: [ { position: 50, label: 'Sponsored Class' } ]
+  @UI.lineItem: [ { position: 50, label: 'Sponsored Class' } ]
+  SponsoredClass;
+
+  @Consumption.valueHelpDefinition: [ { entity: { name: 'I_GLAccountStdVH', element: 'GLAccount' },
+                                        useForValidation: true } ]
+  @UI.identification: [ { position: 60, label: 'G/L Account' } ]
+  @UI.lineItem: [ { position: 60, label: 'G/L Account' } ]
+  Hkont;
+
+  /////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+  //  @UI: { lineItem:       [ { position: 60, label: 'Item Text ' } ],
+  //   identification: [ { position: 60, label: 'Item Text ' } ] }
+  @UI.hidden: true
+  Sgtxt;
+
+  //  @UI: { lineItem:       [ { position: 90, label: 'Tax Code ' } ],
+  //   identification: [ { position: 90, label: 'Tax Code ' } ] }
+  @UI.hidden: true
+  Mwskz;
+
+  //  @UI: { lineItem:       [ { position: 100, label: 'Tax Jurisdiction' } ],
+  //   identification: [ { position: 100, label: 'Tax Jurisdiction' } ] }
+  @UI.hidden: true
+  Txjcd;
+
+  //  @UI: { lineItem:       [ { position: 110, label: 'Currency' } ],
+  //   identification: [ { position: 110, label: 'Currency' } ] }
+  @UI.hidden: true
+  Waers;
+
+  //  @UI: { lineItem:       [ { position: 50, label: 'Amount in Company Code Currency' } ],
+  //   identification: [ { position: 50, label: 'Amount in Company Code Currency' } ] }
+  @UI.hidden: true
+  Dmbtr;
+
+  //  @UI: { lineItem:       [ { position: 60, label: 'Amount in second local currency (LC2)' } ],
+  //   identification: [ { position: 60, label: 'Amount in second local currency (LC2)' } ] }
+  @UI.hidden: true
+  Dmbe2;
+
+  //  @UI: { lineItem:       [ { position: 90, label: 'Cost Center' } ],
+  //   identification: [ { position: 90, label: 'Cost Center' } ] }
+  @UI.hidden: true
+  Kostl;
+
+  //  @UI: { lineItem:       [ { position: 100, label: 'Profit Center' } ],
+  //   identification: [ { position: 100, label: 'Profit Center' } ] }
+  @UI.hidden: true
+  Prctr;
+
+  //  @UI: { lineItem:       [ { position: 110, label: 'Order Number' } ],
+  //   identification: [ { position: 110, label: 'Order Number' } ] }
+  @UI.hidden: true
+  Aufnr;
+
+  //  @UI: { lineItem:       [ { position: 120, label: 'WBS Element' } ],
+  //   identification: [ { position: 120, label: 'WBS Element' } ] }
+  @UI.hidden: true
+  PsPosid;
+
+  //  @UI: { lineItem:       [ { position: 130, label: 'Value Date' } ],
+  //   identification: [ { position: 130, label: 'Value Date' } ] }
+  @UI.hidden: true
+  Valut;
+
+  //  @UI: { lineItem:       [ { position: 140, label: 'House Bank' } ],
+  //   identification: [ { position: 140, label: 'House Bank' } ] }
+  @UI.hidden: true
+  Hbkid;
+
+  //  @UI: { lineItem:       [ { position: 150, label: 'House Bank Account' } ],
+  //   identification: [ { position: 150, label: 'House Bank Account' } ] }
+  @UI.hidden: true
+  Hktid;
+
+  //  @UI: { lineItem:       [ { position: 160, label: 'Assignment number' } ],
+  //   identification: [ { position: 160, label: 'Assignment number' } ] }
+  @UI.hidden: true
+  Zuonr;
+
+  //  @UI: { lineItem:       [ { position: 170, label: 'Trading Partner ' } ],
+  //   identification: [ { position: 170, label: 'Trading Partner ' } ] }
+  @UI.hidden: true
+  Vbund;
+
+  //  @UI: { lineItem:       [ { position: 180, label: 'Segment for Segmental Reporting' } ],
+  //   identification: [ { position: 180, label: 'Segment for Segmental Reporting' } ] }
+  @UI.hidden: true
+  Segment;
+
+  //  @UI: { lineItem:       [ { position: 190, label: 'Customer ' } ],
+  //   identification: [ { position: 190, label: 'Customer ' } ] }
+  @UI.hidden: true
+  ProfKndnr;
+
+  //  @UI: { lineItem:       [ { position: 200, label: 'Product number' } ],
+  //   identification: [ { position: 200, label: 'Product number' } ] }
+  @UI.hidden: true
+  ProfArtnr;
+
+  //  @UI: { lineItem:       [ { position: 210, label: 'Bill-to Party' } ],
+  //   identification: [ { position: 210, label: 'Bill-to Party' } ] }
+  @UI.hidden: true
+  ProfKunre;
+
+  //  @UI: { lineItem:       [ { position: 260, label: 'Document Date' } ],
+  //   identification: [ { position: 260, label: 'Document Date' } ] }
+  @UI.hidden: true
+  DocumentDate;
+
+  //  @UI: { lineItem:       [ { position: 270, label: 'Posting Date' } ],
+  //   identification: [ { position: 270, label: 'Posting Date' } ] }
+  @UI.hidden: true
+  PostingDate;
+}
